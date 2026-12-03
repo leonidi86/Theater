@@ -360,7 +360,7 @@ h2{font-size:clamp(34px,9vw,44px)}
 <script>
 {
 const music=document.getElementById('music'),snd=document.getElementById('snd');
-function fadeIn(){music.volume=0;let v=0;const f=setInterval(()=>{v=Math.min(1,v+.05);music.volume=v;if(v>=1)clearInterval(f)},120)}
+function fadeIn(){music.volume=0;let v=0;const f=setInterval(()=>{v=Math.min(.7,v+.035);music.volume=v;if(v>=.7)clearInterval(f)},120)}
 function setSnd(on){snd.classList.toggle('on',on);snd.classList.toggle('off',!on);snd.setAttribute('aria-label',on?'Музыка: выключить':'Музыка: включить')}
 function play(){music.play().then(()=>{setSnd(true);fadeIn()}).catch(()=>setSnd(false))}
 snd.addEventListener('click',()=>{if(music.paused)play();else{music.pause();setSnd(false)}});
