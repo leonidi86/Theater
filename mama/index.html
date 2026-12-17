@@ -183,6 +183,11 @@ h2 i{font-weight:500}
 .rosesvg{display:block;margin:0 auto}
 footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.reveal{opacity:1;transform:none}}
+
+#snd{position:fixed;right:14px;bottom:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(138,21,56,.35);background:rgba(251,246,243,.92);color:var(--wine);font-size:20px;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.15);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#snd.on{display:flex}
+#snd.play::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(138,21,56,.4);animation:sndp 1.8s ease-out infinite}
+@keyframes sndp{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
 </style>
 </head>
 <body class="locked">
@@ -456,10 +461,15 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 </section>
 </main>
 
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button id="snd" aria-label="Музыка: выключить">♪</button>
 <script>
 {
 const cover=document.getElementById('cover');
-document.getElementById('openBtn').addEventListener('click',()=>{cover.classList.add('gone');document.body.classList.remove('locked');confetti(40);setTimeout(()=>cover.remove(),1300)});
+const mus=document.getElementById('music'),snd=document.getElementById('snd');mus.volume=.6;
+function setSnd(p){snd.classList.toggle('play',p);snd.textContent=p?'♪':'✕';snd.setAttribute('aria-label',p?'Музыка: выключить':'Музыка: включить')}
+snd.addEventListener('click',()=>{if(mus.paused){mus.play().then(()=>setSnd(true)).catch(()=>{})}else{mus.pause();setSnd(false)}});
+document.getElementById('openBtn').addEventListener('click',()=>{snd.classList.add('on');mus.play().then(()=>setSnd(true)).catch(()=>setSnd(false));cover.classList.add('gone');document.body.classList.remove('locked');confetti(40);setTimeout(()=>cover.remove(),1300)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
