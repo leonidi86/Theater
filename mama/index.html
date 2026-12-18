@@ -227,9 +227,9 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 .ctrl{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#bfa9ad}
 .ctrl button{width:54px;height:54px;border-radius:50%;border:0;background:#fbf6f3;color:var(--wine);font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(138,21,56,.45)}
 .queue{margin-top:22px}.qh{font:800 10px Manrope,sans-serif;letter-spacing:.2em;color:#ffc9d3;margin-bottom:8px}
-.qi{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.qi{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
 .qi b{font:700 16px "Playfair Display",serif;color:#bfa9ad}.qi span{display:block;font-weight:800}.qi small{color:#bfa9ad;font-size:12px}.qi em{font-style:normal;color:#ffc9d3}
-.qi.on b,.qi.on span{color:#ffc9d3}
+.qi.on em{color:#fff}.qi.on b,.qi.on span{color:#ffc9d3}
 .tv{margin-top:28px;border-radius:18px;padding:18px;background:radial-gradient(120% 90% at 50% 0,#3a1d27,#160f12);border:6px solid #2b2326;box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 16px 40px rgba(0,0,0,.5)}
 .tvh{display:flex;justify-content:space-between;font:800 11px Manrope,sans-serif;letter-spacing:.14em;color:#bfa9ad}.live{color:#ff5c7a;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.35}}
@@ -446,16 +446,17 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
         <div class="vinyl" id="vinyl"></div><div class="label"></div>
         <div class="arm" aria-hidden="true"></div>
       </div>
-      <div class="now"><small>СЕЙЧАС ИГРАЕТ</small><b>Мать императрица</b><span>ICEGERGERT</span></div>
+      <div class="now"><small id="nowl">НА ПЛАСТИНКЕ</small><b id="nowt">Мать императрица</b><span id="nowa">ICEGERGERT</span></div>
       <div class="bar"><i id="prog"></i></div>
-      <div class="ctrl"><span id="tcur">0:00</span><button id="pp" type="button" aria-label="Музыка">▶</button><span id="tdur">1:50</span></div>
+      <div class="ctrl"><span id="tcur">0:00</span><button id="pp" type="button" aria-label="Музыка">▶</button><span id="tdur">0:30</span></div>
     </div>
     <div class="queue reveal">
-      <div class="qh">ДАЛЕЕ В ПЛЕЙЛИСТЕ</div>
-      <div class="qi on"><b>01</b><div><span>Icegergert</span><small>Мать императрица · для настроения</small></div><em>♪</em></div>
-      <div class="qi"><b>02</b><div><span>Леонид Агутин</span><small>для души</small></div><em>♡</em></div>
-      <div class="qi"><b>03</b><div><span>Ваня Дмитриенко</span><small>чтобы подпевать</small></div><em>♡</em></div>
-      <div class="qi"><b>04</b><div><span>Михаил Круг</span><small>классика</small></div><em>♡</em></div>
+      <div class="qh">ПЛЕЙЛИСТ НАТАЛЬИ · НАЖМИ НА ПЕСНЮ</div>
+      <button class="qi on" type="button" data-src="t_icegergert.mp3" data-artist="Icegergert" data-title="Мать императрица"><b>01</b><div><span>Icegergert</span><small>«Мать императрица» · для настроения</small></div><em>▶</em></button>
+      <button class="qi" type="button" data-src="t_agutin.mp3" data-artist="Леонид Агутин" data-title="Лебеди"><b>02</b><div><span>Леонид Агутин</span><small>«Лебеди» · для души</small></div><em>▶</em></button>
+      <button class="qi" type="button" data-src="t_dmitrienko.mp3" data-artist="Ваня Дмитриенко" data-title="Шёлк"><b>03</b><div><span>Ваня Дмитриенко</span><small>«Шёлк» · чтобы подпевать</small></div><em>▶</em></button>
+      <button class="qi" type="button" data-src="t_zivert.mp3" data-artist="Zivert" data-title="Эгоистка"><b>04</b><div><span>Zivert</span><small>«Эгоистка» · для танцев</small></div><em>▶</em></button>
+      <button class="qi" type="button" data-src="t_krug.mp3" data-artist="Михаил Круг" data-title="Фраер"><b>05</b><div><span>Михаил Круг</span><small>«Фраер» · классика</small></div><em>▶</em></button>
     </div>
     <img class="pt reveal" src="p_daughter.jpg" alt="Наталья и Дарина" loading="lazy" style="margin-top:22px">
     <div class="cap reveal">С дочкой они знают слова всех песен из этого плейлиста</div>
@@ -556,7 +557,8 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 </section>
 </main>
 
-<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="music" src="bg_music.mp3" loop preload="auto"></audio>
+<audio id="trk" preload="none"></audio>
 <button id="snd" aria-label="Музыка: выключить">♪</button>
 <script>
 {
@@ -568,12 +570,19 @@ function tryPlay(){if(userOff)return;const p=mus.play();if(p)p.then(()=>setSnd(t
 function retry(e){if(e&&e.target===snd)return;if(mus.paused)tryPlay()}
 snd.addEventListener('click',()=>{if(mus.paused){userOff=false;mus.play().then(()=>setSnd(true)).catch(()=>{})}else{userOff=true;mus.pause();setSnd(false)}});
 
-(function(){const pp=document.getElementById('pp'),vin=document.getElementById('vinyl'),pl=document.querySelector('.player'),prog=document.getElementById('prog'),tc=document.getElementById('tcur'),td=document.getElementById('tdur');
+(function(){const pp=document.getElementById('pp'),vin=document.getElementById('vinyl'),pl=document.querySelector('.player'),prog=document.getElementById('prog'),tc=document.getElementById('tcur'),td=document.getElementById('tdur'),trk=document.getElementById('trk'),rows=[...document.querySelectorAll('.qi')];
+let cur=rows[0],bgWas=false;
 const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-function sync(){const on=!mus.paused;vin.classList.toggle('on',on);pl.classList.toggle('playing',on);pp.textContent=on?'❚❚':'▶'}
-mus.addEventListener('play',sync);mus.addEventListener('pause',sync);
-mus.addEventListener('timeupdate',()=>{if(mus.duration){prog.style.width=(mus.currentTime/mus.duration*100)+'%';tc.textContent=f(mus.currentTime);td.textContent=f(mus.duration)}});
-pp.addEventListener('click',()=>{if(mus.paused){userOff=false;mus.play().then(()=>setSnd(true)).catch(()=>{})}else{userOff=true;mus.pause();setSnd(false)}});
+function sync(){const on=!trk.paused;vin.classList.toggle('on',on);pl.classList.toggle('playing',on);pp.textContent=on?'❚❚':'▶';document.getElementById('nowl').textContent=on?'СЕЙЧАС ИГРАЕТ':'НА ПЛАСТИНКЕ';rows.forEach(r=>r.querySelector('em').textContent=(r===cur&&on)?'❚❚':'▶')}
+function select(r){cur=r;rows.forEach(x=>x.classList.toggle('on',x===r));document.getElementById('nowt').textContent=r.dataset.title;document.getElementById('nowa').textContent=r.dataset.artist.toUpperCase();trk.src=r.dataset.src;prog.style.width='0';tc.textContent='0:00'}
+function start(){if(!trk.getAttribute('src'))select(cur);bgWas=!mus.paused;if(bgWas)mus.pause();trk.play().catch(()=>{})}
+function stop(){trk.pause();resumeBg()}
+function resumeBg(){if(bgWas&&!userOff){mus.play().then(()=>setSnd(true)).catch(()=>{})}bgWas=false}
+trk.addEventListener('play',sync);trk.addEventListener('pause',sync);trk.addEventListener('ended',()=>{sync();prog.style.width='0';tc.textContent='0:00';resumeBg()});
+trk.addEventListener('timeupdate',()=>{if(trk.duration){prog.style.width=(trk.currentTime/trk.duration*100)+'%';tc.textContent=f(trk.currentTime);td.textContent=f(trk.duration)}});
+pp.addEventListener('click',e=>{e.stopPropagation();trk.paused?start():stop()});
+rows.forEach(r=>r.addEventListener('click',e=>{e.stopPropagation();if(r===cur&&!trk.paused){stop();return}const keep=bgWas||!mus.paused;if(!trk.paused)trk.pause();select(r);bgWas=keep;if(!mus.paused)mus.pause();trk.play().catch(()=>{})}));
+mus.addEventListener('play',()=>{if(!trk.paused){bgWas=true;mus.pause()}});
 sync();})();
 document.getElementById('openBtn').addEventListener('click',()=>{snd.classList.add('on');tryPlay();cover.classList.add('gone');document.body.classList.remove('locked');confetti(40);setTimeout(()=>cover.remove(),1300)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
