@@ -198,6 +198,12 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 #snd.play::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(138,21,56,.4);animation:sndp 1.8s ease-out infinite}
 @keyframes sndp{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
 .blitz{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,201,211,.35)}.blitz dl{margin:10px 0 0}.blitz dt{font-family:"Playfair Display",serif;font-weight:700;font-size:18px;margin-top:14px}.blitz dd{margin:2px 0 0;color:#e9d9dc}.blitz dd::before{content:"— ";color:#ffc9d3}
+.love{display:flex;flex-direction:column;gap:30px;margin-top:28px}
+.pol{margin:0;background:#fffdf9;padding:10px 10px 0;box-shadow:0 18px 40px rgba(0,0,0,.45);width:86%;transition:opacity .8s,transform .8s}
+.pol:nth-child(odd){align-self:flex-start;--rot:-2.5deg}.pol:nth-child(even){align-self:flex-end;--rot:2.5deg}
+.pol.reveal{transform:translateY(30px) rotate(calc(var(--rot)*3))}.pol.reveal.in{transform:rotate(var(--rot))}
+.pol img{display:block;width:100%;height:auto}
+.pol figcaption{font-family:"Marck Script",cursive;font-size:22px;line-height:1.2;color:#2a1a1f;text-align:center;padding:10px 4px 14px}
 </style>
 </head>
 <body class="locked">
@@ -211,7 +217,7 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
   </div>
   <div class="lines">
     <div class="cl"><b>ЭКСКЛЮЗИВ</b><span>Наталья: как всё успевать и всегда выглядеть потрясающе</span></div>
-    <div class="cl"><b>ПРЕМЬЕРА</b><span>Три письма от самых близких и подарок на странице 12</span></div>
+    <div class="cl"><b>ПРЕМЬЕРА</b><span>Три письма от самых близких и подарок на странице 13</span></div>
     <button class="btn pulse" id="openBtn">Открыть номер</button>
   </div>
 </div>
@@ -232,9 +238,10 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
       <div><b>8</b><span>Стиль</span><small>серьги и розы</small></div>
       <div><b>9</b><span>Досуг и плейлист</span><small>от Агутина до Круга</small></div>
       <div><b>10</b><span>Путешествия</span><small>море</small></div>
-      <div><b>11</b><span>Из семейного архива</span><small>открытки</small></div>
-      <div><b>12</b><span>Главная премьера</span><small>подарок</small></div>
-      <div><b>13</b><span>Тест для героини</span><small>финал</small></div>
+      <div><b>11</b><span>Пара номера</span><small>лав стори</small></div>
+      <div><b>12</b><span>Из семейного архива</span><small>открытки</small></div>
+      <div><b>13</b><span>Главная премьера</span><small>подарок</small></div>
+      <div><b>14</b><span>Тест для героини</span><small>финал</small></div>
     </nav>
   </div>
 </section>
@@ -399,9 +406,35 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
     
   </div>
 </section>
-<section class="band blushbg arch" id="p12a">
+<section class="band dark" id="pLove">
   <div class="wrap">
     <div class="pg">стр. 11</div>
+    <div class="kick reveal">ПАРА НОМЕРА</div>
+    <h2 class="reveal">Наталья и Дмитрий: <i>лав стори</i></h2>
+    <p class="lead reveal">История любви в кадрах. Мы собрали её из семейных фото, а Дмитрий написал для этого номера письмо, которое редакция публикует целиком.</p>
+    <div class="love">
+      <figure class="pol reveal"><img src="ls1.jpg" alt="Наталья и Дмитрий: она в синем платье" loading="lazy"><figcaption>Её день рождения</figcaption></figure>
+      <figure class="pol reveal"><img src="ls2.jpg" alt="Наталья и Дмитрий в ресторане" loading="lazy"><figcaption>Тот самый вечер</figcaption></figure>
+      <figure class="pol reveal"><img src="ls3.jpg" alt="Наталья и Дмитрий смотрят в одну сторону" loading="lazy"><figcaption>Смотрят в одну сторону</figcaption></figure>
+      <figure class="pol reveal"><img src="ls4.jpg" alt="Наталья и Дмитрий на вокзале у гор" loading="lazy"><figcaption>Горы, вокзал — и снова в путь</figcaption></figure>
+      <figure class="pol reveal"><img src="ls5.jpg" alt="Селфи под соснами" loading="lazy"><figcaption>Солнце, сосны и голова на плече</figcaption></figure>
+      <figure class="pol reveal"><img src="ls6.jpg" alt="Отражение в зеркале на улице" loading="lazy"><figcaption>«Этому городу нужно больше счастливых девушек»</figcaption></figure>
+      <figure class="pol reveal"><img src="ls7.jpg" alt="С бокалами у дома" loading="lazy"><figcaption>За нас!</figcaption></figure>
+      <figure class="pol reveal"><img src="ls8.jpg" alt="Селфи среди цветов" loading="lazy"><figcaption>Вдвоём — лучшая компания</figcaption></figure>
+    </div>
+    <div class="letter reveal" style="margin-top:36px">
+      <p class="drop">Наташа, любимая, с днём рождения! Сколько лет прошло, а я всё так же смотрю на тебя, как на этих фотографиях.</p>
+      <p>Спасибо, что ты всегда рядом: дома, в дороге, на трибуне и в каждом новом городе. С тобой любая поездка становится приключением, а обычный день — праздником.</p>
+      <div class="quote">«Спасибо, что ты всегда рядом»</div>
+      <p>Пусть впереди будет ещё больше моря, путешествий и наших счастливых кадров. Люблю тебя!</p>
+      <div class="sig">Твой Дима</div>
+    </div>
+  </div>
+</section>
+
+<section class="band blushbg arch" id="p12a">
+  <div class="wrap">
+    <div class="pg">стр. 12</div>
     <div class="kick reveal">ИЗ СЕМЕЙНОГО АРХИВА</div>
     <h2 class="reveal">Открытки <i>на память</i></h2>
     <p class="lead reveal">Редакции удалось заглянуть в семейный альбом. Несколько кадров художник перерисовал в открытки. Нажмите на открытку, и она превратится в настоящее фото.</p>
@@ -416,7 +449,7 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 
 <section class="band dark" id="p12">
   <div class="wrap">
-    <div class="pg">стр. 12</div>
+    <div class="pg">стр. 13</div>
     <div class="kick reveal">ГЛАВНАЯ ПРЕМЬЕРА НОМЕРА</div>
     <h2 class="reveal">Подарок <i>от самых близких</i></h2>
     <p class="lead reveal">Главная премьера номера — для Натальи и Дмитрия. Билеты уже у редакции.</p>
@@ -445,7 +478,7 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 
 <section class="band" id="p13">
   <div class="wrap">
-    <div class="pg">стр. 13</div>
+    <div class="pg">стр. 14</div>
     <div class="kick">ТЕСТ</div>
     <h2>Какая ты <i>мама?</i></h2>
     <p class="lead">По традиции номер заканчивается тестом. Отвечать будет сама героиня. Мама, четыре вопроса — отвечай честно.</p>
@@ -513,7 +546,7 @@ document.querySelectorAll('.strip').forEach(st=>{
   st.addEventListener('scroll',()=>{lb.textContent=(cur()+1)+' / '+n},{passive:true});
 });
 // pages one by one
-const order=['p2','p3','p4','p5','p6','p7','p8','p9','p10','p12a','p12','p13','final'];
+const order=['p2','p3','p4','p5','p6','p7','p8','p9','p10','pLove','p12a','p12','p13','final'];
 const waitFor={p12:'scratch',p13:'quiz'};
 order.forEach((id,k)=>{
   const sec=document.getElementById(id);
