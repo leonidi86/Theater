@@ -251,6 +251,17 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 .stop .stamp b{font-size:11px;letter-spacing:.12em}.stop .stamp i{font-style:normal;font-size:10px;opacity:.8}
 .stop figcaption{font-family:"Marck Script",cursive;font-size:22px;line-height:1.2;color:var(--wine);margin-top:2px;position:relative;z-index:1}.stop figcaption span{background:var(--paper);box-shadow:0 0 0 6px var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone}.stop.r figcaption{text-align:right}
 .fin{text-align:center;font-family:"Marck Script",cursive;font-size:24px;color:var(--wine);margin-top:14px;position:relative;background:var(--paper);display:table;margin-left:auto;margin-right:auto;padding:0 10px}
+.deck2{position:relative;width:min(80%,330px);aspect-ratio:3/4;margin:34px auto 0}
+.deck2 .dc{position:absolute;inset:0;margin:0;transition:transform .7s cubic-bezier(.3,1.2,.4,1),opacity .4s}
+.deck2 .dc .card{max-width:none;width:100%}
+.deck2 .dc .in{box-shadow:0 18px 40px rgba(60,20,30,.28)}
+.deck2 .dc[data-p="0"]{z-index:3;transform:rotate(-2deg)}
+.deck2 .dc[data-p="1"]{z-index:2;transform:translate(16px,-10px) rotate(6deg);pointer-events:none}
+.deck2 .dc[data-p="2"]{z-index:1;transform:translate(-18px,-6px) rotate(-9deg);pointer-events:none}
+.deck2 .dc.fly{transform:translate(-130%,30px) rotate(-28deg)!important;opacity:0}
+.dcap{text-align:center;margin-top:22px}.dcap b{display:block;font:700 19px "Playfair Display",serif}.dcap span{color:var(--mut);font-size:14px}
+.dnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}.dnav span{font-size:13px;color:var(--mut)}
+.dnav button{border:1px solid var(--wine);background:none;color:var(--wine);border-radius:999px;padding:10px 18px;font:700 14px Manrope,sans-serif;cursor:pointer}
 </style>
 </head>
 <body class="locked">
@@ -500,11 +511,13 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
     <div class="kick reveal">ИЗ СЕМЕЙНОГО АРХИВА</div>
     <h2 class="reveal">Открытки <i>на память</i></h2>
     <p class="lead reveal">Редакции удалось заглянуть в семейный альбом. Несколько кадров художник перерисовал в открытки. Нажмите на открытку, и она превратится в настоящее фото.</p>
-    <div class="strip reveal">
-      <figure><button class="card" aria-label="Перевернуть открытку: Мама, Дима и море роз"><div class="in"><img class="f" src="a_roses.jpg" alt="Мама, Дима и море роз, открытка" loading="lazy"><img class="b" src="o_roses.jpg" alt="Мама, Дима и море роз, фото" loading="lazy"></div><span class="tag">✦ коснись</span></button><figcaption><b style="font-family:'Playfair Display',serif;font-size:17px;color:var(--ink)">Мама, Дима и море роз</b><br>Из семейного альбома</figcaption></figure>
-      <figure><button class="card" aria-label="Перевернуть открытку: Капитан и юнга"><div class="in"><img class="f" src="a_boat.jpg" alt="Капитан и юнга, открытка" loading="lazy"><img class="b" src="o_boat.jpg" alt="Капитан и юнга, фото" loading="lazy"></div><span class="tag">✦ коснись</span></button><figcaption><b style="font-family:'Playfair Display',serif;font-size:17px;color:var(--ink)">Капитан и юнга</b><br>Мама и Дёма на озере</figcaption></figure>
-      <figure><button class="card" aria-label="Перевернуть открытку: Дети, шоколадка и никакого сна"><div class="in"><img class="f" src="a_sofa.jpg" alt="Дети, шоколадка и никакого сна, открытка" loading="lazy"><img class="b" src="o_sofa.jpg" alt="Дети, шоколадка и никакого сна, фото" loading="lazy"></div><span class="tag">✦ коснись</span></button><figcaption><b style="font-family:'Playfair Display',serif;font-size:17px;color:var(--ink)">Дети, шоколадка и никакого сна</b><br>Вечер на диване</figcaption></figure>
+    <div class="deck2 reveal" id="deck">
+      <figure class="dc" data-i="0" data-t="Мама, Дима и море роз" data-s="Из семейного альбома"><button class="card" aria-label="Перевернуть открытку: Мама, Дима и море роз"><div class="in"><img class="f" src="a_roses.jpg" alt="Мама, Дима и море роз, открытка"><img class="b" src="o_roses.jpg" alt="Мама, Дима и море роз, фото" loading="lazy"></div><span class="tag">✦ коснись</span></button></figure>
+      <figure class="dc" data-i="1" data-t="Капитан и юнга" data-s="Мама и Дёма на озере"><button class="card" aria-label="Перевернуть открытку: Капитан и юнга"><div class="in"><img class="f" src="a_boat.jpg" alt="Капитан и юнга, открытка"><img class="b" src="o_boat.jpg" alt="Капитан и юнга, фото" loading="lazy"></div><span class="tag">✦ коснись</span></button></figure>
+      <figure class="dc" data-i="2" data-t="Дети, шоколадка и никакого сна" data-s="Вечер на диване"><button class="card" aria-label="Перевернуть открытку: Дети, шоколадка и никакого сна"><div class="in"><img class="f" src="a_sofa.jpg" alt="Дети, шоколадка и никакого сна, открытка"><img class="b" src="o_sofa.jpg" alt="Дети, шоколадка и никакого сна, фото" loading="lazy"></div><span class="tag">✦ коснись</span></button></figure>
     </div>
+    <div class="dcap reveal"><b id="dct">Мама, Дима и море роз</b><span id="dcs">Из семейного альбома</span></div>
+    <div class="dnav reveal"><span id="dcn">1 / 3</span><button type="button" id="dnext">Следующая открытка ↻</button></div>
     
   </div>
 </section>
@@ -697,6 +710,11 @@ document.querySelectorAll('.fc').forEach(c=>c.addEventListener('click',()=>c.cla
 const cake=document.getElementById('cake'),wish=document.getElementById('wish');
 document.getElementById('candle').addEventListener('click',()=>{if(cake.classList.contains('out'))return;cake.classList.add('out');wish.classList.add('on');confetti(90)});
 }
+
+(function(){const d=document.getElementById('deck');if(!d)return;const items=[...d.querySelectorAll('.dc')];let order=items.slice();
+function lay(){order.forEach((el,k)=>el.dataset.p=k);const t=order[0];document.getElementById('dct').textContent=t.dataset.t;document.getElementById('dcs').textContent=t.dataset.s;document.getElementById('dcn').textContent=(+t.dataset.i+1)+' / '+items.length}
+document.getElementById('dnext').addEventListener('click',()=>{const top=order[0];top.classList.add('fly');setTimeout(()=>{const c=top.querySelector('.card');if(c.classList.contains('flip'))c.click();order.push(order.shift());top.classList.remove('fly');top.style.transition='none';lay();top.offsetWidth;top.style.transition=''},420)});
+lay();})();
 </script>
 </body>
 </html>
