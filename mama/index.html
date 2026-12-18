@@ -238,6 +238,10 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 .mrow{display:grid;grid-template-columns:78px 1fr 40px;gap:8px;align-items:center;margin-top:6px;font-size:13px}.mrow b{text-align:right}
 .mb{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}.mb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc9d3,#ff5c7a);border-radius:5px;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
 .tv.in .mb i{width:var(--w)}
+.vinyl svg{position:absolute;inset:0;width:100%;height:100%}
+.vinyl svg text{font:700 7.2px Manrope,sans-serif;fill:#ffc9d3;opacity:.75}
+.vinyl svg circle{fill:#ffffff55}.vinyl svg path:not([id]){fill:none;stroke:#ffffff22;stroke-width:3;stroke-linecap:round}
+#vinyl.on{animation:spin 4s linear infinite!important;animation-play-state:running!important}
 </style>
 </head>
 <body class="locked">
@@ -443,7 +447,7 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
     <p class="lead reveal">Вечера Натальи — это турецкий сериал или триллер, от которого у всей семьи мурашки, а у неё ни одной. В наушниках — плейлист, который мы публикуем с её разрешения. Почти.</p>
     <div class="player reveal">
       <div class="deck">
-        <div class="vinyl" id="vinyl"></div><div class="label"></div>
+        <div class="vinyl" id="vinyl"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="vring" d="M100,100 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text textLength="322" lengthAdjust="spacing"><textPath href="#vring" textLength="322" lengthAdjust="spacing">НАТАЛЬЯ · ПЛЕЙЛИСТ НОМЕРА · 18 ДЕКАБРЯ ·</textPath></text><circle cx="100" cy="22" r="1.6"/><circle cx="160" cy="140" r="1.2"/><circle cx="40" cy="150" r="1"/><path d="M100,8 A92,92 0 0,1 180,60" /></svg></div><div class="label"></div>
         <div class="arm" aria-hidden="true"></div>
       </div>
       <div class="now"><small id="nowl">НА ПЛАСТИНКЕ</small><b id="nowt">Мать императрица</b><span id="nowa">ICEGERGERT</span></div>
