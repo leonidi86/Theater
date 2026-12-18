@@ -207,6 +207,12 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 .pol figcaption{font-family:"Marck Script",cursive;font-size:22px;line-height:1.2;color:#2a1a1f;text-align:center;padding:10px 4px 14px}
 .hrt{margin:0;transition:opacity .8s,transform .8s}.hrt.reveal{transform:scale(.92)}.hrt.reveal.in{transform:none}.hrt img{display:block;width:100%;height:auto}.hrt figcaption{font-family:"Marck Script",cursive;font-size:23px;color:#ffc9d3;text-align:center;margin-top:-18px}
 .hrt.l,.hrt.r,.hrt.c{width:74%;margin:10px 0 -14px}.hrt.l{margin-right:auto;transform-origin:left}.hrt.r{margin-left:auto;transform-origin:right}.hrt.c{margin:22px auto 0}
+.look{display:flex;align-items:center;gap:6px;margin-top:26px}.look.rev{flex-direction:row-reverse}
+.look .fig{position:relative;flex:0 0 60%}.look .fig img{position:relative;display:block;width:100%;height:auto;max-height:64vh;object-fit:contain}.look .fig img{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.look .blot{position:absolute;left:8%;right:8%;top:14%;bottom:20%;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;background:radial-gradient(closest-side,rgba(138,21,56,.28),rgba(138,21,56,.1) 70%,transparent);filter:blur(6px);transform:rotate(-12deg)}
+.look.rev .blot{transform:rotate(14deg)}
+.look .note{flex:1;font-size:15px;line-height:1.4;color:#3a2a2f;border-left:2px solid var(--wine);padding-left:12px}.look.rev .note{border-left:0;border-right:2px solid var(--wine);padding:0 12px 0 0;text-align:right}
+.look .note b{display:block;font:800 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:4px}
 </style>
 </head>
 <body class="locked">
@@ -385,14 +391,22 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
     <div class="kick reveal">СТИЛЬ</div>
     <h2 class="reveal">Наталья — <i>икона стиля</i></h2>
     <p class="lead reveal">В гардеробе Натальи — вещи, за которыми охотятся модные редакторы, бриллиантовые серьги, которые ей идут больше, чем кому-либо, и всегда свежий букет кустовых роз. Разбираем её главные образы.</p>
-    <img class="pt reveal" src="dress_art.jpg" alt="Мама в белом платье, модный эскиз" loading="lazy" style="margin-top:22px">
-    <div class="cap reveal">Образ номера: белое платье с воланами</div>
-    <img class="pt reveal" src="s_roses.jpg" alt="Мама с букетом кустовых роз" loading="lazy" style="margin:18px auto 0;width:75%">
-    <div class="cap reveal">Любимые цветы: кустовые розы</div>
-    <img class="pt reveal" src="s_gazebo.jpg" alt="Мама в беседке" loading="lazy" style="margin-top:18px">
-    <div class="cap reveal">Образ дня: чёрный топ, джинсовые шорты и очки</div>
-    <img class="pt reveal" src="s_balcony.jpg" alt="Мама на балконе с цветами" loading="lazy" style="margin-top:18px">
-    <div class="cap reveal">Летний образ: лёгкость и солнце</div>
+    <div class="look reveal">
+      <div class="fig"><span class="blot"></span><img src="c_dress.webp" alt="Наталья в белом платье, модный эскиз" loading="lazy"></div>
+      <div class="note"><b>Образ номера</b>белое платье с воланами</div>
+    </div>
+    <div class="look rev reveal">
+      <div class="fig"><span class="blot"></span><img src="c_roses.webp" alt="Наталья с букетом кустовых роз" loading="lazy"></div>
+      <div class="note"><b>Любимые цветы</b>кустовые розы, только самые свежие</div>
+    </div>
+    <div class="look reveal">
+      <div class="fig"><span class="blot"></span><img src="c_gazebo.webp" alt="Наталья в чёрном топе и очках" loading="lazy"></div>
+      <div class="note"><b>Образ дня</b>чёрный топ, джинсовые шорты и очки</div>
+    </div>
+    <div class="look rev reveal">
+      <div class="fig"><span class="blot"></span><img src="c_balcony.webp" alt="Наталья в летнем образе" loading="lazy"></div>
+      <div class="note"><b>Летний образ</b>лёгкость и солнце</div>
+    </div>
   </div>
 </section>
 
