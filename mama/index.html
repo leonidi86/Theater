@@ -577,13 +577,15 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
     </div>
     <div id="wish"><h3>С днём рождения, мамочка!</h3><p>Пусть в твоей жизни будет столько же ярких премьер, путешествий и поводов для смеха, сколько в этом номере. И даже больше. Мы тебя очень любим!</p></div>
     <div class="sigs"><span>Дариша</span><span>Дёма</span><span>Дима</span><span>Лёня</span></div>
-    <p style="margin:28px 0 0;font-size:13px;color:var(--mut)">Специальный выпуск «МАМА» · 18 декабря</p>
+    <div style="margin-top:30px"><button class="next" type="button" id="reread">↺ Перечитать номер</button></div>
+    <p style="margin:24px 0 0;font-size:13px;color:var(--mut)">Специальный выпуск «МАМА» · 18 декабря</p>
   </div>
 </section>
 </main>
 
 <audio id="music" src="bg_music.mp3" loop preload="auto"></audio>
 <audio id="trk" preload="none"></audio>
+<audio id="bday" src="bday.mp3" preload="auto"></audio>
 <button id="snd" aria-label="Музыка: выключить">♪</button>
 <script>
 {
@@ -645,9 +647,15 @@ order.forEach((id,k)=>{
   const w=document.createElement('div');w.className='nextwrap'+(waitFor[id]?' wait':'');w.id='next-'+id;
   const b=document.createElement('button');b.className='next';b.type='button';
   b.textContent=k===0?'Начать чтение →':'Перевернуть страницу →';
-  b.addEventListener('click',()=>{const nx=document.getElementById(order[k+1]);nx.classList.remove('lock');w.remove();setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}),40)});
+  b.addEventListener('click',()=>{const nx=document.getElementById(order[k+1]);if(order[k+1]==='final')playBday();nx.classList.remove('lock');w.remove();setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}),40)});
   w.appendChild(b);sec.querySelector('.wrap').appendChild(w);
 });
+
+const bday=document.getElementById('bday');let bdayBg=false;
+function playBday(){const tr=document.getElementById('trk');if(tr&&!tr.paused)tr.pause();bdayBg=!mus.paused;mus.pause();bday.currentTime=0;bday.play().catch(()=>{})}
+bday.addEventListener('ended',()=>{if(bdayBg&&!userOff)mus.play().then(()=>setSnd(true)).catch(()=>{})});
+mus.addEventListener('play',()=>{if(!bday.paused&&!bday.ended){bday.pause()}});
+document.getElementById('reread').addEventListener('click',()=>{document.getElementById('p2').scrollIntoView({behavior:'smooth',block:'start'})});
 function unlockNext(id){const w=document.getElementById('next-'+id);if(w)w.classList.remove('wait')}
 // scratch
 const cv=document.getElementById('scratch'),tk=document.getElementById('ticket');let ctx,drawn=false,done=false;
