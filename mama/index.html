@@ -242,6 +242,15 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 .vinyl svg text{font:700 7.2px Manrope,sans-serif;fill:#ffc9d3;opacity:.75}
 .vinyl svg circle{fill:#ffffff55}.vinyl svg path:not([id]){fill:none;stroke:#ffffff22;stroke-width:3;stroke-linecap:round}
 #vinyl.on{animation:spin 4s linear infinite!important;animation-play-state:running!important}
+.route{position:relative;margin-top:26px;padding-bottom:6px}
+.route::before{content:"";position:absolute;left:50%;top:10px;bottom:40px;border-left:2px dashed rgba(138,21,56,.35)}
+.stop{position:relative;margin:0 0 6px;width:72%}.stop.l{margin-right:auto}.stop.r{margin-left:auto}
+.stop img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
+.stop .stamp{position:absolute;bottom:46px;z-index:2;width:74px;height:74px;border-radius:50%;border:2px dashed var(--wine);color:var(--wine);display:grid;place-content:center;text-align:center;background:rgba(251,246,243,.75);transform:rotate(-14deg);font-family:Manrope,sans-serif}
+.stop.l .stamp{right:-14px}.stop.r .stamp{left:-14px;transform:rotate(12deg)}
+.stop .stamp b{font-size:11px;letter-spacing:.12em}.stop .stamp i{font-style:normal;font-size:10px;opacity:.8}
+.stop figcaption{font-family:"Marck Script",cursive;font-size:22px;line-height:1.2;color:var(--wine);margin-top:2px;position:relative;z-index:1}.stop figcaption span{background:var(--paper);box-shadow:0 0 0 6px var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone}.stop.r figcaption{text-align:right}
+.fin{text-align:center;font-family:"Marck Script",cursive;font-size:24px;color:var(--wine);margin-top:14px;position:relative;background:var(--paper);display:table;margin-left:auto;margin-right:auto;padding:0 10px}
 </style>
 </head>
 <body class="locked">
@@ -473,15 +482,15 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
     <div class="kick reveal">ПУТЕШЕСТВИЯ</div>
     <h2 class="reveal">Море, <i>всей семьёй</i></h2>
     <p class="lead reveal">Формула идеального отпуска от Натальи проста: любимые люди рядом, а до моря пять шагов. Иногда это вся семья, иногда — только она и Дмитрий: новые города, водопады и яхты.</p>
-    <div class="strip reveal" id="strip1">
-      <figure><img class="pt" src="p_yacht.jpg" alt="На яхте" loading="lazy"><figcaption>Капитаны</figcaption></figure>
-      <figure><img class="pt" src="p_beach.jpg" alt="На пляже с Дёмой" loading="lazy"><figcaption>Пляжный сезон</figcaption></figure>
-      <figure><img class="pt" src="p_trip.jpg" alt="В путешествии" loading="lazy"><figcaption>Чемоданы собраны</figcaption></figure>
-      <figure><img class="pt" src="t_falls.jpg" alt="Наталья и Дмитрий у водопада" loading="lazy"><figcaption>Вдвоём у водопада</figcaption></figure>
-      <figure><img class="pt" src="t_yacht.jpg" alt="Наталья и Дмитрий в Сочи" loading="lazy"><figcaption>Выбирают яхту в Сочи</figcaption></figure>
-      <figure><img class="pt" src="t_heart.jpg" alt="Наталья и Дмитрий в арке-сердце" loading="lazy"><figcaption>В самом сердце отпуска</figcaption></figure>
+    <div class="route">
+      <figure class="stop l reveal"><img class="pt" src="p_yacht.jpg" alt="На яхте" loading="lazy"><span class="stamp"><b>МОРЕ</b><i>№ 01</i></span><figcaption><span>Капитаны</span></figcaption></figure>
+      <figure class="stop r reveal"><img class="pt" src="p_beach.jpg" alt="На пляже с Дёмой" loading="lazy"><span class="stamp"><b>ПЛЯЖ</b><i>№ 02</i></span><figcaption><span>От осинки не родятся апельсинки</span></figcaption></figure>
+      <figure class="stop l reveal"><img class="pt" src="p_trip.jpg" alt="В путешествии" loading="lazy"><span class="stamp"><b>В ПУТИ</b><i>№ 03</i></span><figcaption><span>Чемоданы собраны</span></figcaption></figure>
+      <figure class="stop r reveal"><img class="pt" src="t_falls.jpg" alt="Наталья и Дмитрий у водопада" loading="lazy"><span class="stamp"><b>ГОРЫ</b><i>№ 04</i></span><figcaption><span>Вдвоём у водопада</span></figcaption></figure>
+      <figure class="stop l reveal"><img class="pt" src="t_yacht.jpg" alt="Наталья и Дмитрий в Сочи" loading="lazy"><span class="stamp"><b>СОЧИ</b><i>№ 05</i></span><figcaption><span>Выбирают яхту в Сочи</span></figcaption></figure>
+      <figure class="stop r reveal"><img class="pt" src="t_heart.jpg" alt="Наталья и Дмитрий в арке-сердце" loading="lazy"><span class="stamp"><b>ЛЮБОВЬ</b><i>№ 06</i></span><figcaption><span>В самом сердце отпуска</span></figcaption></figure>
+      <div class="fin reveal">✈ Продолжение следует…</div>
     </div>
-    
   </div>
 </section>
 
