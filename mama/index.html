@@ -725,7 +725,7 @@ fx('pLove',{n:22,make:(W,H,s)=>Math.random()<.45?({k:'h',x:Math.random()*W,y:s?M
 function puck(x,p){x.save();x.translate(p.x,p.y);x.fillStyle='rgba(22,18,20,.10)';x.beginPath();x.ellipse(-p.v*7,5,p.r*1.8,4,0,0,7);x.fill();x.fillStyle='#161214';x.beginPath();x.ellipse(0,2,p.r,p.r*.5,0,0,7);x.fill();x.fillStyle='#3a3335';x.beginPath();x.ellipse(0,-1,p.r,p.r*.48,0,0,7);x.fill();x.restore()}
 const pk=fx('p4',{n:4,make:(W,H,s)=>({x:s?Math.random()*W:-40-Math.random()*300,y:60+Math.random()*(H-120),v:1.6+Math.random()*2,r:12}),
  step:(x,p,W,H,t,dt)=>{p.x+=p.v*dt;puck(x,p);if(p.goal>0){x.save();x.font='700 40px "Playfair Display",serif';x.textAlign='center';x.globalAlpha=Math.min(1,p.goal/25);x.lineWidth=6;x.strokeStyle='#fff';x.strokeText('Гол!',p.gx,p.gy-(60-p.goal));x.fillStyle='#8a1538';x.fillText('Гол!',p.gx,p.gy-(60-p.goal));x.restore();p.goal-=dt}return p.x>W+40}});
-if(pk)pk.c.style.zIndex=2;
+
 if(pk)pk.sec.addEventListener('click',e=>{if(e.target.closest('button,a'))return;const r=pk.c.getBoundingClientRect();const y=e.clientY-r.top,xx=e.clientX-r.left;pk.ps.push({x:-30,y:y,v:14,r:12,goal:60,gx:xx,gy:y,once:true})});
 // notes
 fx('p9',{n:14,active:()=>trk&&!trk.paused,make:(W,H,s)=>({x:Math.random()*W,y:s?H+40+Math.random()*H:H+20,v:.6+Math.random()*.9,s:16+Math.random()*16,ch:'♪♫♩♬'[Math.random()*4|0],w:Math.random()*6,c:['#ffc9d3','#ff5c7a','#e9d9dc'][Math.random()*3|0]}),
